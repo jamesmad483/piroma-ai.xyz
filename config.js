@@ -1,7 +1,7 @@
 // Change these, save, and upload the website folder again.
 window.PIROMA = {
   siteName: "piroma.xyz.ai", // the name shown on the page. Change it to your real address once you have one
-  downloadUrl: "",          // link to Piroma-AI-Windows.zip (for example a GitHub release)
+  downloadUrl: "https://github.com/jamesmad483/piroma-ai.xyz/releases/download/v1.4.0/Piroma-AI-Windows.zip", // link to Piroma-AI-Windows.zip
   proPrice: "$9.99",
   proStore: "",             // your store page for Pro, starting with https://
   ultraPrice: "$15.99",
