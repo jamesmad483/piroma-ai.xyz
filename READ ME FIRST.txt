@@ -1,0 +1,14 @@
+PIROMA AI
+
+1. Right-click the zip and choose Extract All. Do not run it from inside the zip.
+2. Double-click "Install Piroma AI". It installs for you only and adds a desktop shortcut.
+3. When it is done, you can delete the zip and the extracted folder.
+
+Keep "piroma.dat" next to the installer: it holds the app.
+Windows may say it does not recognise the app, because it is new and not signed.
+
+Needs: Windows 10 or 11 (64-bit), 8 GB of memory (16 GB is better), about 1.4 GB of free space.
+A graphics card makes it much faster but is not required.
+To uninstall: delete the "Piroma AI" folder in %LOCALAPPDATA%\Programs and the shortcuts.
+
+Help: Discord .c6s.   Roblox flamingo1487
