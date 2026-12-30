@@ -2,8 +2,8 @@
 window.PIROMA = {
   siteName: "piroma.xyz.ai", // the name shown on the page. Change it to your real address once you have one
   downloadUrl: "https://github.com/jamesmad483/piroma-ai.xyz/releases/download/v1.4.0/Piroma-AI-Windows.zip", // link to Piroma-AI-Windows.zip
-  proPrice: "$9.99",
+  proPrice: "R$850",
   proStore: "",             // your store page for Pro, starting with https://
-  ultraPrice: "$15.99",
+  ultraPrice: "R$1,400",
   ultraStore: "",           // your store page for Ultra, starting with https://
 };
