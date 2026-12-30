@@ -2,7 +2,17 @@ const C = window.PIROMA || {}, $$ = q => document.querySelectorAll(q), ok = u =>
 let t; const toast = m => { const e = document.getElementById('toast'); e.textContent = m; e.hidden = false; clearTimeout(t); t = setTimeout(() => e.hidden = true, 4000); };
 for (const a of $$('[data-download]')) if (ok(C.downloadUrl)) a.href = C.downloadUrl; else if (a.closest('#download')) { a.textContent = 'Download coming soon'; a.setAttribute('aria-disabled', 'true'); a.onclick = e => e.preventDefault(); }
 for (const b of $$('[data-price]')) b.textContent = C[b.dataset.price + 'Price'] || '';
-for (const a of $$('[data-buy]')) { const u = C[a.dataset.buy + 'Store']; if (ok(u)) { a.href = u; a.rel = 'noopener'; } else a.onclick = () => toast('Message .c6s. on Discord to buy.'); }
+// Buying: ask for the Roblox username, make an order message, then open the store. Nothing typed here is sent or saved by the site.
+const dlg = document.getElementById('buy'), $ = id => document.getElementById(id); let plan;
+const oldCopy = () => { getSelection().selectAllChildren($('order')); return document.execCommand('copy'); };
+const order = async () => { let done = true; try { await navigator.clipboard.writeText($('order').textContent); } catch { done = oldCopy(); } $('copied').textContent = done ? 'Copied. Paste it in our Discord server.' : 'Select the message above and copy it, then paste it in our Discord server.'; };
+for (const a of $$('[data-buy]')) { const u = C[a.dataset.buy + 'Store']; a.onclick = e => { if (!ok(u)) return toast('Message .c6s. on Discord to buy.'); e.preventDefault(); plan = a.dataset.buy === 'pro' ? 'Pro' : 'Ultra'; $('buyTitle').textContent = `Get Piroma ${plan} for ${C[a.dataset.buy + 'Price']}`; $('openStore').href = u; $('askName').hidden = false; $('orderStep').hidden = true; $('nameErr').textContent = ''; dlg.showModal(); $('robloxName').focus(); }; }
+$('askName').onsubmit = e => {
+  e.preventDefault(); const n = $('robloxName').value.trim().replace(/^@/, '');
+  if (!/^[A-Za-z0-9_]{3,20}$/.test(n) || /^_|_$|_.*_/.test(n)) { $('nameErr').textContent = 'That is not a Roblox username. Use the name after the @ on your Roblox profile, not your display name.'; $('robloxName').focus(); return; }
+  $('order').textContent = `I want to buy Piroma ${plan}. My Roblox username is ${n}`; $('askName').hidden = true; $('orderStep').hidden = false; $('openStore').focus(); order();
+};
+$('copyAgain').onclick = order; for (const b of $$('[data-close]')) b.onclick = () => dlg.close();
 for (const b of $$('[data-copy]')) b.onclick = async () => { try { await navigator.clipboard.writeText(b.dataset.copy); toast('Copied. Paste it into Add Friend on Discord.'); } catch { toast('Discord username: ' + b.dataset.copy); } };
 
 const siteName = window.PIROMA?.siteName || 'Piroma AI';
