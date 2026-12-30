@@ -32,3 +32,5 @@ footer.band{font-size:14.5px;padding-block:28px;display:grid;gap:6px;color:#e2bf
 .chat{display:grid;grid-template-columns:1.1fr 1fr;gap:40px;align-items:center}.chat figure{margin:0}.chat img{width:100%;height:auto;border-radius:14px;display:block}.chat figcaption{font-size:14px;margin-top:8px;opacity:.8}.chat ul{padding-left:20px;display:grid;gap:10px}@media(max-width:820px){.chat{grid-template-columns:1fr}}
 
 .chat>div{display:grid;gap:18px;align-content:start}
+
+.legal{background:#fdeff1;color:#2d0410}.legal>*{max-width:740px;margin-inline:auto}.legal h2{font-size:26px;margin-top:38px}.legal p,.legal ul{margin-top:14px}.legal ul{padding-left:22px;display:grid;gap:10px}.legal a{color:#7d0528;font-weight:600}nav a[aria-current=page]{text-decoration:underline}footer a{display:inline-block;padding-block:8px}
