@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>piroma.xyz.ai | Piroma AI</title>
+<meta name="description" content="Piroma AI turns words or a picture into a clean 3D model for Roblox, and builds and edits Roblox games from a chat.">
+<meta property="og:title" content="Piroma AI"><meta property="og:description" content="Turn words or a picture into a clean 3D model."><meta property="og:image" content="assets/logo.png">
+<link rel="icon" href="assets/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Besley:wght@600;700&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">{"imports":{"three":"./vendor/three.module.js"}}</script>
+</head>
+<body>
+<header class="band"><a class="brand" href="#top"><img src="assets/logo.png" alt="" width="44" height="44"><span data-site>piroma.xyz.ai</span></a><nav><a href="#models">Models</a><a href="#styles">Styles</a><a href="#chat">Chat</a><a href="#roblox">Roblox Studio</a><a href="#safety">Safety</a><a href="#contact">Contact</a></nav></header>
+
+<main id="top">
+<section class="band hero">
+  <div class="say">
+    <h1>Describe a creature. Get a clean 3D model.</h1>
+    <p>Type what you want, or add a sharp picture. Piroma makes the whole model, textured on every side, and puts it in your Roblox place in about a minute.</p>
+    <p><a class="btn" data-download href="#download">Download for Windows</a></p>
+    <p class="small">Free with Piroma 1.1, on Windows 10 or 11. Roblox AI needs Roblox Studio and a Roblox account.</p>
+  </div>
+  <figure>
+    <canvas id="stage" aria-label="A 3D model made by Piroma AI. Drag to turn it."></canvas>
+    <img id="poster" src="assets/octopus-model.png" alt="Purple octopus pirate 3D model made with Piroma AI">
+    <div class="from"><img id="source" src="assets/robot.png" alt="The picture it was made from" hidden><span id="made">Made from the words "purple octopus pirate with a captain hat and eight curly tentacles"</span></div>
+    <figcaption><button data-m="octopus" aria-pressed="true">Octopus, Roblox AI</button><button data-m="robot" aria-pressed="false">Robot, this PC</button><button data-m="chest" aria-pressed="false">Chest, this PC</button><span>Drag to turn. Real output, not retouched.</span></figcaption>
+  </figure>
+</section>
+
+<section class="band models" id="models">
+  <h2>Three models, each with its own job</h2>
+  <div class="plans">
+    <article><h3>Piroma 1.1</h3><p class="job">Props and items</p><p class="price">Free</p>
+      <ul><li>Up to 8,000 triangles, light enough for mobile games</li><li>1024 px texture</li><li>Saves GLB for Roblox, Unity, Unreal, Godot and Blender</li><li>Sends to Roblox Studio</li></ul><a class="btn" data-download href="#download">Download</a></article>
+    <article class="pro"><h3>Piroma 1.2</h3><p class="job">Characters and realistic materials</p><p class="price"><b data-price="pro"></b> once, for Pro</p>
+      <ul><li>Everything in Free</li><li>Up to 20,000 triangles and 2048 px textures</li><li>Surface detail for metal, wood, stone, skin and more</li><li>Three lighter versions for objects far away</li><li>Also saves OBJ and STL</li></ul><a class="btn" data-buy="pro" href="#contact">Get Pro</a></article>
+    <article class="ultra"><h3>Piroma 1.3</h3><p class="job">Hero assets and scenes</p><p class="price"><b data-price="ultra"></b> once, for Ultra</p>
+      <ul><li>Everything in Pro</li><li>Up to 100,000 triangles and 4096 px textures</li><li>Add a back photo for accurate detail on both sides</li><li>Contact shadows and a ready-made collision shape</li><li>Turns a photo of a place into a 3D backdrop</li></ul><a class="btn" data-buy="ultra" href="#contact">Get Ultra</a></article>
+  </div>
+  <p class="small">After you buy, you get a licence key. Paste it into the app under "Free plan" to unlock your models.</p>
+</section>
+
+<section class="band styles" id="styles">
+  <h2>Pick your style: low poly, poly or hyper realistic</h2>
+  <div class="trio">
+    <figure><img src="assets/style-low.png" alt="Robot in low poly style, 700 triangles"><figcaption><b>Low poly</b>Flat colours and hard edges. 700 triangles here.</figcaption></figure>
+    <figure><img src="assets/style-poly.png" alt="Robot in poly style, 15,000 triangles"><figcaption><b>Poly</b>Clean and smooth. 15,000 triangles here.</figcaption></figure>
+    <figure><img src="assets/style-hyper.png" alt="Robot in hyper realistic style, 20,000 triangles"><figcaption><b>Hyper realistic</b>The most detail a model can make. 20,000 triangles here.</figcaption></figure>
+  </div>
+  <p class="small"><b>New: Cartoon</b>, a chunky, bright pet style made with Roblox AI. The three above were made on a PC from the same picture with Piroma 1.2. Every plan has all three styles, and higher models add more detail. A sharp, clear photo gives the most realistic result.</p>
+</section>
+
+<section class="band chat" id="chat">
+  <figure><img src="assets/castle.jpg" alt="A stone castle with red roofs, a lava moat and a bridge, in Roblox Studio"><figcaption>Ember Keep, a sample design built by Piroma in Roblox Studio. 296 parts.</figcaption></figure>
+  <div><h2>Build and edit Roblox games by chatting</h2>
+    <p>Say what you want in the Chat tab. Piroma shows you a plan, and nothing changes in Studio until you press the button. Ctrl+Z undoes it.</p>
+    <ul><li><b>Free, on your PC.</b> "Make a hard space obby with 20 stages", "add 10 trees", "make the walls blue", "make it night". It builds obbies, coin hunts, tycoons and zombie survival.</li><li><b>With Claude Opus 5.6.</b> Design original maps, buildings and levels in a real conversation. This uses your own Claude API key, and Anthropic charges you for each message.</li></ul></div>
+</section>
+
+<section class="band roblox" id="roblox">
+  <div><h2>Straight into Roblox Studio</h2><p>Piroma connects to Studio through Studio's own MCP server. Press one button and your model is uploaded, inserted, sized in studs, anchored and placed on the ground in front of your camera.</p></div>
+  <ol><li><b>Turn it on.</b> In Studio open Assistant, click the three dots, then Manage MCP Servers, and switch on "Enable Studio as MCP server".</li><li><b>Open your place.</b> Piroma connects by itself and follows the place you open.</li><li><b>Build.</b> With Roblox AI, the finished model appears in your place.</li><li><b>Send models made on your PC.</b> Publish the place, approve one folder in Studio's MCP permissions, then press Send. Roblox checks every upload.</li></ol>
+</section>
+
+<section class="band safety" id="safety">
+  <h2>Made for building, not for harm</h2>
+  <div class="cols"><p><b>It only builds from checked plans.</b> AI text is never run as code, so the chat cannot write cheats, exploits or other software.</p><p><b>It says no.</b> Requests about cheats, malware, stolen accounts, real weapon parts, hate or sexual content are refused.</p><p><b>It checks pictures.</b> Images that look like adult content are blocked on your PC before anything is built. No filter is perfect, so please report misses.</p><p><b>It stays private.</b> You choose. "This PC" keeps your pictures on your computer. "Roblox AI" sends your picture or description to Roblox and saves each model to your Roblox account, and Piroma asks before the first time. Chats stay on your PC unless you choose Claude Opus 5.6, which sends them to Anthropic.</p></div>
+</section>
+
+<section class="band download" id="download">
+  <img src="assets/logo.png" alt="Piroma AI logo" width="190" height="190">
+  <div><h2>Get Piroma AI</h2><p><a class="btn light" data-download href="#download">Download the zip</a></p><p>Extract the zip, then open "Install Piroma AI". Windows may warn you because the app is new and not signed yet.</p>
+  <p class="small">1 GB download, 1.3 GB installed. The optional offline chat brain adds 0.5 GB. 8 GB of memory, 16 GB is better. A graphics card makes it much faster: about 25 seconds a model on a GTX 1070.</p></div>
+</section>
+
+<section class="band contact" id="contact">
+  <h2>Talk to the creator</h2>
+  <div class="ways"><div><h3>Discord</h3><p class="handle">.c6s.</p><button class="btn" data-copy=".c6s.">Copy username</button></div><div><h3>Roblox</h3><p class="handle">flamingo1487</p><a class="btn" href="https://www.roblox.com/search/users?keyword=flamingo1487" rel="noopener" target="_blank">Find on Roblox</a></div></div>
+  <p class="small">If you are under 18, ask a parent or guardian before you buy anything or message someone online.</p>
+</section>
+</main>
+<footer class="band"><p><b data-site>piroma.xyz.ai</b></p><p>Piroma AI is independent and is not made or endorsed by Roblox or Anthropic. Only use pictures you have the right to use.</p><p>Built with TripoSR by Tripo AI and Stability AI, BiRefNet, IS-Net, Depth Anything V2 and three.js.</p></footer>
+<p id="toast" role="status" hidden></p>
+<script src="config.js"></script>
+<script type="module" src="site.js"></script>
+</body>
+</html>
