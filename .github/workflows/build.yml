@@ -50,6 +50,18 @@ jobs:
         timeout-minutes: 8
         continue-on-error: true # the installed app below is the check that counts
         run: node app/dev/engine-check.js
+      - name: Test the AI engine inside Electron
+        timeout-minutes: 9
+        continue-on-error: true
+        run: |
+          set +e
+          E=app/node_modules/.bin/electron; X=; [ "$RUNNER_OS" = Linux ] && X='xvfb-run -a'
+          echo "##### as the app does"; $X $E app/dev/engine-electron.js
+          echo "##### no memory arena"; PIROMA_ORT='{"enableCpuMemArena":false,"enableMemPattern":false}' $X $E app/dev/engine-electron.js
+          echo "##### as plain Node"; ELECTRON_RUN_AS_NODE=1 $E app/dev/engine-check.js; echo "code $?"
+          if [ "$RUNNER_OS" = macOS ]; then echo "##### where it stops"; B="app/node_modules/electron/dist/Electron.app/Contents/MacOS/Electron"
+            ELECTRON_RUN_AS_NODE=1 lldb -b -o run -k 'bt 30' -k 'register read' -k quit -- "$B" app/dev/engine-check.js 2>&1 | cut -c1-260 | tail -90; fi
+          exit 0
       - name: Test the app window and Claude chat
         timeout-minutes: 6
         run: |
@@ -57,12 +69,13 @@ jobs:
           cat > t.sh <<'E'
           [ "$RUNNER_OS" = Linux ] && echo test | gnome-keyring-daemon --unlock --components=secrets >/dev/null
           F=; [ "$RUNNER_OS" = Linux ] && F=--password-store=gnome-libsecret
+          [ "$RUNNER_OS" = Linux ] && PIROMA_TEST="$PWD/app/dev/home-e2e.js" PIROMA_USERDATA="$RUNNER_TEMP/home-3d" app/node_modules/.bin/electron app $F --ignore-gpu-blocklist 2>&1 | tee home-3d.log
           for t in home-e2e claude-e2e; do
             PIROMA_CLAUDE_URL=http://127.0.0.1:8791 PIROMA_TEST="$PWD/app/dev/$t.js" PIROMA_USERDATA="$RUNNER_TEMP/$t" app/node_modules/.bin/electron app $F 2>&1 | tee "$t.log"
           done
           E
           if [ "$RUNNER_OS" = Linux ]; then xvfb-run -a -s "-screen 0 1400x900x24" dbus-run-session -- bash t.sh; else bash t.sh; fi
-          if grep -E '^BAD|FAILED' home-e2e.log claude-e2e.log; then exit 1; fi
+          if grep -E '^BAD|FAILED' home-*.log claude-e2e.log; then exit 1; fi
           grep -q 'nothing runs off' home-e2e.log && grep -q 'key removed' claude-e2e.log
       - name: Build
         run: node app/dev/package-unix.mjs out
@@ -77,8 +90,9 @@ jobs:
       - name: Crash reports
         if: failure()
         run: |
+          set +e
           for f in ~/Library/Logs/DiagnosticReports/*.ips; do [ -f "$f" ] && echo "== $f" && head -c 9000 "$f"; done; true
-          sudo dmesg 2>/dev/null | grep -iE 'out of memory|killed|segfault|trap' | tail -20; true
+          sudo dmesg 2>/dev/null | grep -iE 'out of memory|killed|segfault|trap' | tail -20; exit 0
       - if: always()
         uses: actions/upload-artifact@v4
         with: { name: "pictures-${{ matrix.os }}", path: "app/dev/out/*.png", if-no-files-found: ignore }
