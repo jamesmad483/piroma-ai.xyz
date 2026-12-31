@@ -1,6 +1,9 @@
 const C = window.PIROMA || {}, $$ = q => document.querySelectorAll(q), ok = u => /^https:\/\//.test(u || '');
 let t; const toast = m => { const e = document.getElementById('toast'); e.textContent = m; e.hidden = false; clearTimeout(t); t = setTimeout(() => e.hidden = true, 4000); };
-for (const a of $$('[data-download]')) if (ok(C.downloadUrl)) a.href = C.downloadUrl; else if (a.closest('#download')) { a.textContent = 'Download coming soon'; a.setAttribute('aria-disabled', 'true'); a.onclick = e => e.preventDefault(); }
+// Each visitor gets the button for their own computer. Phones get the Windows link, as before.
+const ua = navigator.userAgent, os = /Macintosh/.test(ua) && navigator.maxTouchPoints < 2 && ok(C.macUrl) ? 'mac' : /Linux/.test(ua) && !/Android/.test(ua) && ok(C.linuxUrl) ? 'linux' : 'windows', urls = { windows: C.downloadUrl, mac: C.macUrl, linux: C.linuxUrl };
+for (const b of $$('[data-os]')) { b.hidden = !ok(urls[b.dataset.os]); const a = b.querySelector('a'); if (!b.hidden) a.href = urls[b.dataset.os]; }
+for (const a of $$('[data-download]')) if (ok(urls[os])) { a.href = urls[os]; if (a.dataset.download === 'name') a.textContent = 'Download for ' + { windows: 'Windows', mac: 'Mac', linux: 'Linux' }[os]; } else if (a.closest('#download')) { a.textContent = 'Download coming soon'; a.setAttribute('aria-disabled', 'true'); a.onclick = e => e.preventDefault(); }
 for (const b of $$('[data-price]')) b.textContent = C[b.dataset.price + 'Price'] || '';
 // Buying: ask for the Roblox username, make an order message, then open the store. Nothing typed here is sent or saved by the site.
 const dlg = document.getElementById('buy'), $ = id => document.getElementById(id); let plan;

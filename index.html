@@ -20,8 +20,8 @@
   <div class="say">
     <h1>Describe a creature. Get a clean 3D model.</h1>
     <p>Type what you want, or add a sharp picture. Piroma makes the whole model, textured on every side, and puts it in your Roblox place in about a minute.</p>
-    <p><a class="btn" data-download href="#download">Download for Windows</a></p>
-    <p class="small">Free with Piroma 1.1, on Windows 10 or 11. Roblox AI needs Roblox Studio and a Roblox account.</p>
+    <p><a class="btn" data-download="name" href="#download">Download for Windows</a></p>
+    <p class="small">Free with Piroma 1.1, on Windows, Mac and Linux. Roblox AI needs Roblox Studio and a Roblox account.</p>
   </div>
   <figure>
     <canvas id="stage" aria-label="A 3D model made by Piroma AI. Drag to turn it."></canvas>
@@ -58,7 +58,7 @@
   <figure><img src="assets/castle.jpg" alt="A stone castle with red roofs, a lava moat and a bridge, in Roblox Studio"><figcaption>Ember Keep, a sample design built by Piroma in Roblox Studio. 296 parts.</figcaption></figure>
   <div><h2>Build and edit Roblox games by chatting</h2>
     <p>Say what you want in the chat. Piroma shows you a plan, and nothing changes in Studio until you press the button. Ctrl+Z undoes it.</p>
-    <ul><li><b>Free, on your PC.</b> "Make a hard space obby with 20 stages", "add 10 trees", "make the walls blue", "make it night". It builds obbies, coin hunts, tycoons and zombie survival.</li><li><b>With Claude Opus 5.6.</b> Design original maps, buildings and levels in a real conversation. This uses your own Claude API key, and Anthropic charges you for each message.</li></ul></div>
+    <ul><li><b>Free, on your PC.</b> "Make a hard space obby with 20 stages", "add 10 trees", "make the walls blue", "make it night". It builds obbies, coin hunts, tycoons and zombie survival. Version 1.6 adds pet simulators and tower defense, which are new and still being tested.</li><li><b>With Claude Opus 5.6.</b> Design original maps, buildings and levels in a real conversation. This uses your own Claude API key, and Anthropic charges you for each message. Version 1.6 adds Sonnet 5.6.</li></ul></div>
 </section>
 
 <section class="band roblox" id="roblox">
@@ -68,13 +68,16 @@
 
 <section class="band safety" id="safety">
   <h2>Made for building, not for harm</h2>
-  <div class="cols"><p><b>It only builds from checked plans.</b> AI text is never run as code, so the chat cannot write cheats, exploits or other software.</p><p><b>It says no.</b> Requests about cheats, malware, stolen accounts, real weapon parts, hate or sexual content are refused.</p><p><b>It checks pictures.</b> Images that look like adult content are blocked on your PC before anything is built. No filter is perfect, so please report misses.</p><p><b>It stays private.</b> You choose. "This PC" keeps your pictures on your computer. "Roblox AI" sends your picture or description to Roblox and saves each model to your Roblox account, and Piroma asks before the first time. Chats stay on your PC unless you choose Claude Opus 5.6, which sends them to Anthropic. Read the <a href="privacy.html">Privacy Policy</a>.</p></div>
+  <div class="cols"><p><b>It checks before it builds.</b> The free AI only uses ready-made pieces. In version 1.6, Claude can also write game scripts: Piroma checks them, lets you read them, and adds them only when you press the button. No check is perfect, so look scripts over before you publish.</p><p><b>It says no.</b> Requests about cheats, malware, stolen accounts, real weapon parts, hate or sexual content are refused.</p><p><b>It checks pictures.</b> Images that look like adult content are blocked on your PC before anything is built. No filter is perfect, so please report misses.</p><p><b>It stays private.</b> You choose. "This PC" keeps your pictures on your computer. "Roblox AI" sends your picture or description to Roblox and saves each model to your Roblox account, and Piroma asks before the first time. Chats stay on your PC unless you choose a Claude model, which sends them to Anthropic. Read the <a href="privacy.html">Privacy Policy</a>.</p></div>
 </section>
 
 <section class="band download" id="download">
   <img src="assets/logo.png" alt="Piroma AI logo" width="190" height="190">
-  <div><h2>Get Piroma AI</h2><p><a class="btn light" data-download href="#download">Download the zip</a></p><p>Extract the zip, then open "Install Piroma AI". Windows may warn you because the app is new and not signed yet.</p>
-  <p class="small">1 GB download, 1.3 GB installed. The optional offline chat brain adds 0.5 GB. 8 GB of memory, 16 GB is better. A graphics card makes it much faster: about 25 seconds a model on a GTX 1070.</p>
+  <div><h2>Get Piroma AI</h2><div class="systems">
+    <div data-os="windows"><a class="btn" href="#download">Windows</a><p class="small">Version 1.5. Windows 10 or 11. Extract the zip, then open "Install Piroma AI". Windows may warn you because the app is new and not signed yet.</p></div>
+    <div data-os="mac"><a class="btn" href="#download">Mac</a><p class="small">Version 1.6. Macs with an Apple chip (M1 or newer) and macOS 13 or later. Open the file and drag Piroma AI to Applications. The app is not signed with Apple yet, so the Mac blocks it the first time: open System Settings, then Privacy &amp; Security, and choose Open Anyway.</p></div>
+    <div data-os="linux"><a class="btn" href="#download">Linux</a><p class="small">Version 1.6. Ubuntu, Debian and Mint, 64-bit. Open the .deb file to install it. Roblox does not make Studio for Linux, so there you can make and save 3D models and chat, but not build in Studio.</p></div></div>
+  <p class="small">About 1 GB to download (1.2 GB on Linux), up to 1.5 GB installed. The optional offline chat brain adds 0.5 GB. 8 GB of memory, 16 GB is better. On Windows a graphics card makes it much faster: about 25 seconds a model on a GTX 1070. Mac and Linux use the processor, which is slower.</p>
   <p class="small">By downloading, you agree to the <a href="terms.html">Terms of Service</a> and <a href="privacy.html">Privacy Policy</a>.</p></div>
 </section>
 
