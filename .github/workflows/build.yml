@@ -5,6 +5,7 @@ on:
     branches: [mac-linux-build]
 permissions:
   contents: read
+concurrency: { group: mac-linux-build, cancel-in-progress: true }
 env:
   MODELS_URL: https://github.com/jamesmad483/piroma-ai.xyz/releases/download/v1.5.0/Piroma-AI-Windows.zip
   MODELS_SHA: 74ff0ea6cbc43cf98af5ae48cb9d64533aee1799fef44e69680835e4cb56d8f1
@@ -36,6 +37,7 @@ jobs:
       - name: Install the building blocks
         run: |
           cd app && npm ci && npm i --no-save @electron/packager@20.3.1
+          node node_modules/electron/install.js && ls node_modules/electron/dist
           ls -lR node_modules/onnxruntime-node/bin/napi-v6/${{ runner.os == 'macOS' && 'darwin/arm64' || 'linux/x64' }}
       - name: Linux screen and key store
         if: runner.os == 'Linux'
@@ -44,6 +46,10 @@ jobs:
           sudo chown root:root app/node_modules/electron/dist/chrome-sandbox && sudo chmod 4755 app/node_modules/electron/dist/chrome-sandbox
       - name: Check the Studio connection
         run: node app/dev/unix-check.js
+      - name: Test the AI engine by itself
+        timeout-minutes: 8
+        continue-on-error: true # the installed app below is the check that counts
+        run: node app/dev/engine-check.js
       - name: Test the app window and Claude chat
         timeout-minutes: 6
         run: |
@@ -56,17 +62,23 @@ jobs:
           done
           E
           if [ "$RUNNER_OS" = Linux ]; then xvfb-run -a -s "-screen 0 1400x900x24" dbus-run-session -- bash t.sh; else bash t.sh; fi
-          ! grep -E '^BAD|FAILED' home-e2e.log claude-e2e.log
+          if grep -E '^BAD|FAILED' home-e2e.log claude-e2e.log; then exit 1; fi
           grep -q 'nothing runs off' home-e2e.log && grep -q 'key removed' claude-e2e.log
       - name: Build
         run: node app/dev/package-unix.mjs out
       - name: Install it like a customer and make a 3D model
         timeout-minutes: 12
+        env: { SHOW: 1 }
         run: |
           if [ "$RUNNER_OS" = Linux ]; then sudo apt-get install -yq ./out/Piroma-AI-Linux.deb; xvfb-run -a -s "-screen 0 1400x900x24" node app/dev/installed.js /usr/bin/piroma-ai "$RUNNER_TEMP/inst" | tee inst.log
           else hdiutil attach -nobrowse -mountpoint "$RUNNER_TEMP/disk" out/Piroma-AI-Mac.dmg; ditto "$RUNNER_TEMP/disk/Piroma AI.app" "/Applications/Piroma AI.app"; codesign --verify --deep --strict "/Applications/Piroma AI.app"; node app/dev/installed.js "/Applications/Piroma AI.app/Contents/MacOS/Piroma AI" "$RUNNER_TEMP/inst" | tee inst.log; fi
-          ! grep FAILED inst.log
+          if grep FAILED inst.log; then exit 1; fi
           grep -Eq 'installed app:.*triangles' inst.log && grep -q 'window opens: true' inst.log
+      - name: Crash reports
+        if: failure()
+        run: |
+          for f in ~/Library/Logs/DiagnosticReports/*.ips; do [ -f "$f" ] && echo "== $f" && head -c 9000 "$f"; done; true
+          sudo dmesg 2>/dev/null | grep -iE 'out of memory|killed|segfault|trap' | tail -20; true
       - if: always()
         uses: actions/upload-artifact@v4
         with: { name: "pictures-${{ matrix.os }}", path: "app/dev/out/*.png", if-no-files-found: ignore }
