@@ -57,8 +57,6 @@ jobs:
           set +e
           E=app/node_modules/.bin/electron; X=; [ "$RUNNER_OS" = Linux ] && X='xvfb-run -a'
           echo "##### as the app does"; $X $E app/dev/engine-electron.js
-          echo "##### no memory arena"; PIROMA_ORT='{"enableCpuMemArena":false,"enableMemPattern":false}' $X $E app/dev/engine-electron.js
-          echo "##### as plain Node"; ELECTRON_RUN_AS_NODE=1 $E app/dev/engine-check.js; echo "code $?"
           if [ "$RUNNER_OS" = macOS ]; then echo "##### where it stops"; B="app/node_modules/electron/dist/Electron.app/Contents/MacOS/Electron"
             ELECTRON_RUN_AS_NODE=1 lldb -b -o run -k 'bt 30' -k 'register read' -k quit -- "$B" app/dev/engine-check.js 2>&1 | cut -c1-260 | tail -90; fi
           exit 0
@@ -100,6 +98,7 @@ jobs:
         with: { name: "${{ matrix.file }}", path: "out/${{ matrix.file }}", compression-level: 0 }
   draft:
     needs: build
+    if: ${{ !cancelled() }}
     runs-on: ubuntu-24.04
     permissions:
       contents: write
@@ -108,6 +107,8 @@ jobs:
         with: { pattern: "Piroma-AI-*", merge-multiple: true, path: f }
       - run: |
           cd f && sha256sum *
+          ls Piroma-AI-*.d*
+          if [ "$(gh release view mac-linux-1.6.0 --repo "$GITHUB_REPOSITORY" --json isDraft -q .isDraft 2>/dev/null)" = true ]; then gh release delete mac-linux-1.6.0 --repo "$GITHUB_REPOSITORY" --yes; fi # only ever a draft
           gh release create mac-linux-1.6.0 --repo "$GITHUB_REPOSITORY" --target main --draft --latest=false --title "Piroma AI 1.6 for Mac and Linux" --notes "Mac: Apple chip (M1 or newer). Linux: Ubuntu, Debian and Mint, 64-bit." Piroma-AI-*
         env:
           GH_TOKEN: ${{ github.token }}
